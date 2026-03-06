@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Smart Start Financial LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0d1b2a;--gold:#c9a84c;--gold-light:#e8c97a;--cream:#f7f3ed;--warm-gray:#8a8478;--white:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 5%;background:rgba(13,27,42,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,0.2);animation:fadeDown 0.8s ease both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:#fff;letter-spacing:0.04em}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:0.55rem 1.4rem;font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-decoration:none}
+.nav-cta:hover{background:var(--gold);color:var(--navy)}
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden;padding:0 5%}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:80px 80px}
+.hero-glow{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:700px;animation:fadeUp 1s ease 0.3s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.8rem}
+.eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--gold)}
+.eyebrow span{font-size:0.72rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:300;line-height:1.08;color:#fff;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,0.65);max-width:520px;margin-bottom:2.5rem;font-weight:300}
+.btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-p{background:var(--gold);color:var(--navy);border:none;padding:1rem 2.2rem;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-p:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,0.3)}
+.btn-s{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);padding:1rem 2.2rem;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-s:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.divider{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.services{padding:8rem 5%;background:var(--cream)}
+.sec-head{text-align:center;margin-bottom:5rem}
+.sec-eye{font-size:0.72rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:1rem}
+.sec-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;color:var(--navy);line-height:1.15}
+.sec-head h2 em{font-style:italic;color:var(--gold)}
+.sec-head.light h2{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;max-width:1100px;margin:0 auto}
+.card{background:#fff;padding:3rem 2.5rem;position:relative;overflow:hidden;transition:all 0.4s}
+.card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform 0.4s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(13,27,42,0.1)}
+.card:hover::before{transform:scaleX(1)}
+.icon{width:52px;height:52px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:1.8rem;font-size:1.4rem}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--navy);margin-bottom:1rem}
+.card p{font-size:0.92rem;line-height:1.8;color:var(--warm-gray);font-weight:300}
+.pricing{padding:8rem 5%;background:var(--navy);position:relative;overflow:hidden}
+.pricing::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none}
+.p-card{max-width:520px;margin:0 auto;border:1px solid rgba(201,168,76,0.35);padding:4rem 3.5rem;text-align:center;position:relative;background:rgba(255,255,255,0.03)}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-size:0.68rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;padding:0.35rem 1.2rem}
+.amount{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:#fff;line-height:1;margin:1.5rem 0 0.5rem}
+.amount sup{font-size:2rem;vertical-align:top;margin-top:0.8rem;display:inline-block}
+.period{font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2.5rem;display:block}
+.feats{list-style:none;margin-bottom:3rem;text-align:left}
+.feats li{padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:0.9rem;color:rgba(255,255,255,0.7);font-weight:300;display:flex;align-items:center;gap:0.8rem}
+.feats li::before{content:'*';color:var(--gold);font-size:0.6rem;flex-shrink:0}
+.contact{padding:8rem 5%;background:var(--cream)}
+.c-inner{max-width:700px;margin:0 auto;text-align:center}
+.c-form{margin-top:3.5rem;display:flex;flex-direction:column;gap:1.2rem;text-align:left}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.fg{display:flex;flex-direction:column;gap:0.5rem}
+.fg label{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy)}
+.fg input,.fg select,.fg textarea{background:#fff;border:1px solid rgba(13,27,42,0.15);padding:0.9rem 1.1rem;font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:var(--navy);outline:none;transition:border-color 0.3s;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg textarea{resize:vertical;min-height:130px}
+.sub{background:var(--navy);color:#fff;border:none;padding:1.1rem 2.5rem;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;align-self:center;min-width:220px}
+.sub:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+#success{display:none;text-align:center;padding:2rem;background:rgba(201,168,76,0.1);border:1px solid var(--gold);margin-top:1rem}
+#success p{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy)}
+footer{background:var(--navy);padding:3rem 5%;text-align:center;border-top:1px solid rgba(201,168,76,0.15)}
+.fl{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:0.8rem}
+.fl span{color:var(--gold)}
+footer p{font-size:0.8rem;color:rgba(255,255,255,0.35);letter-spacing:0.05em}
+footer a{color:var(--gold);text-decoration:none}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:640px){.nav-links{display:none}.row{grid-template-columns:1fr}.p-card{padding:3rem 2rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Smart<span>Start</span> Financial</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><span>Financial Clarity Starts Here</span></div>
+    <h1>Your Finances,<br><em>Perfectly</em><br>Organized.</h1>
+    <p>Smart Start Financial LLC delivers expert bookkeeping and budgeting services so you can focus on growing your business with confidence.</p>
+    <div class="btns">
+      <a href="#contact" class="btn-p">Book a Free Consultation</a>
+      <a href="#services" class="btn-s">Our Services</a>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="services" id="services">
+  <div class="sec-head reveal">
+    <span class="sec-eye">What We Offer</span>
+    <h2>Services Designed for<br><em>Your Success</em></h2>
+  </div>
+  <div class="grid">
+    <div class="card reveal">
+      <div class="icon">&#128209;</div>
+      <h3>Bookkeeping</h3>
+      <p>Accurate, timely records of every transaction. We keep your books clean, compliant, and ready for tax season with no surprises, ever.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">&#128202;</div>
+      <h3>Budgeting</h3>
+      <p>Strategic budget planning tailored to your goals. We help you allocate resources wisely and track performance every single month.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon">&#128200;</div>
+      <h3>Financial Reporting</h3>
+      <p>Clear, concise reports giving you a real-time snapshot of your business health: income, expenses, and cash flow all in one place.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="pricing" id="pricing">
+  <div class="sec-head light reveal">
+    <span class="sec-eye">Simple Pricing</span>
+    <h2>Transparent &amp;<br><em>Affordable</em></h2>
+  </div>
+  <div class="p-card reveal">
+    <div class="badge">Starting At</div>
+    <div class="amount"><sup>$</sup>150</div>
+    <span class="period">Per Month</span>
+    <ul class="feats">
+      <li>Full-service monthly bookkeeping</li>
+      <li>Personalized budget planning</li>
+      <li>Monthly financial reports</li>
+      <li>Dedicated financial professional</li>
+      <li>Email and phone support</li>
+      <li>Tax-ready records year-round</li>
+    </ul>
+    <a href="#contact" class="btn-p" style="width:100%;text-align:center;display:block;">Get Started Today</a>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="c-inner">
+    <div class="sec-head reveal">
+      <span class="sec-eye">Let's Talk</span>
+      <h2>Ready to Take Control<br>of Your <em>Finances?</em></h2>
+    </div>
+    <form class="c-form reveal" id="cForm">
+      <div class="row">
+        <div class="fg"><label>First Name</label><input type="text" name="fn" placeholder="Jane" required/></div>
+        <div class="fg"><label>Last Name</label><input type="text" name="ln" placeholder="Smith" required/></div>
+      </div>
+      <div class="fg"><label>Email Address</label><input type="email" name="em" placeholder="jane@yourbusiness.com" required/></div>
+      <div class="fg"><label>Phone Number</label><input type="tel" name="ph" placeholder="(555) 000-0000"/></div>
+      <div class="fg">
+        <label>Service Interested In</label>
+        <select name="svc">
+          <option value="">Select a service...</option>
+          <option value="Bookkeeping">Bookkeeping</option>
+          <option value="Budgeting">Budgeting</option>
+          <option value="Both Services">Both Services</option>
+        </select>
+      </div>
+      <div class="fg"><label>Tell Us About Your Business</label><textarea name="msg" placeholder="Share a little about your business and what you are looking for..."></textarea></div>
+      <button type="submit" class="sub" id="sbtn">Send Message</button>
+    </form>
+    <div id="success"><p>Thank you! We will be in touch shortly.</p></div>
+  </div>
+</section>
+<footer>
+  <div class="fl">Smart<span>Start</span> Financial <span style="color:rgba(255,255,255,0.3);font-weight:300;font-size:1rem">LLC</span></div>
+  <p style="margin-bottom:0.4rem">Expert Bookkeeping &amp; Budgeting Services</p>
+  <p><a href="mailto:info@smarterstartfinancial.com">info@smarterstartfinancial.com</a></p>
+  <p style="margin-top:1.5rem">2026 Smart Start Financial LLC. All rights reserved.</p>
+</footer>
+<script>
+document.querySelectorAll('.reveal').forEach(function(el){
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:0.12}).observe(el);
+});
+document.getElementById('cForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var b=document.getElementById('sbtn');
+  b.disabled=true;b.textContent='Opening Email...';
+  var d=Object.fromEntries(new FormData(this).entries());
+  var s=encodeURIComponent('New Inquiry from '+d.fn+' '+d.ln+' - Smart Start Financial');
+  var t=encodeURIComponent('Name: '+d.fn+' '+d.ln+'\nEmail: '+d.em+'\nPhone: '+(d.ph||'Not provided')+'\nService: '+(d.svc||'Not specified')+'\n\nMessage:\n'+(d.msg||'No message provided.'));
+  window.location.href='mailto:info@smarterstartfinancial.com?subject='+s+'&body='+t;
+  setTimeout(function(){document.getElementById('cForm').style.display='none';document.getElementById('success').style.display='block';},900);
+});
+</script>
+</body>
+</html>
